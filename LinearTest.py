@@ -8,8 +8,10 @@ import LinearRegression as reg
 data = pd.read_csv('Data\dataset1_strong_linear.csv')
 m = 2
 b = 2
+l = 0.001
+epochs = 100
 
-print(reg.loss(m, b, data))
+m, b = reg.trainLinearRegression(epochs, m, b, l, data)
 
 # Display the first few rows of the dataset
 x_vals = np.linspace(data['X'].min(), data['X'].max(), 100)
