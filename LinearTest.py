@@ -1,21 +1,27 @@
 # Imports
 import pandas as pd
+import matplotlib.pyplot as plt
 import LinearRegression as reg
 
-#Data 
+#Load Data with Pandas
 data = pd.read_csv('Data\dataset1_strong_linear.csv')
+
+#Split Data
 train_data = data.iloc[:int(0.8 * len(data))]
 test_data = data.iloc[int(0.8 * len(data)):]
 
-# Variable
-m = 2
-b = 2
-l = 0.001
-epochs = 100000
+#Variables
+m = 0
+b = 0
+l = 0.01
+epochs = 1000000
+log_interval = 10
 
 #Train and Test Linear Regression
-m, b = reg.trainLinearRegression(epochs, m, b, l, train_data)
-reg.TestLinearRegression(m, b, test_data )
+results = reg.train_linear_regression(epochs, m, b, l, train_data, log_interval)
+test = reg.test_linear_regression(results['m'], results['b'], test_data)
+
+reg.print_results(results, test)
 
 #Display interactive MattplotLib Scatter Plot and Regression Line
-reg.showPlot(m, b, data)
+reg.plot_training_results(results, test, data)
