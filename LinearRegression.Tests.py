@@ -13,12 +13,14 @@ test_data = data.iloc[int(0.8 * len(data)):]
 #Variables
 m = 0
 b = 0
-l = 0.01
+l = 0.005
 epochs = 1000000
 log_interval = 10
+normalize = True
+early_stop = True
 
 #Train and Test Linear Regression
-results = reg.train_linear_regression(epochs, m, b, l, train_data, log_interval)
+results = reg.train_linear_regression(epochs, m, b, l, train_data, log_interval, normalize, early_stop)
 test = reg.test_linear_regression(results['m'], results['b'], test_data)
 
 reg.print_results(results, test)
